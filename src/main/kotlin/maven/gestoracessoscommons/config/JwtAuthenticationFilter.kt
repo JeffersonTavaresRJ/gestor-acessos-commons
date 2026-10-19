@@ -33,13 +33,19 @@ class JwtAuthenticationFilter(
                 // Extrai as roles do token (ex: ["ADMIN", "USER"])
                 val roles = tokenService.obterRoles(token);
 
+                //Extrai o usuarioID..
+                val usuarioID = tokenService.obterUsuarioID(token);
+
+                //cria a classe userPrincipal para passar o id e o e-mail..
+                val userPrincipal = UsuarioPrincipal(usuarioID, username);
+
                 // Converte para SimpleGrantedAuthority..
                 val authorities = roles.map { role ->
                     SimpleGrantedAuthority(role);
                 }
 
                 val authentication = UsernamePasswordAuthenticationToken(
-                    username,
+                    userPrincipal,
                     null,
                     authorities
                 ).apply {
@@ -52,4 +58,11 @@ class JwtAuthenticationFilter(
 
         filterChain.doFilter(request, response)
     }
+}
+
+data class UsuarioPrincipal(
+    val id: Int,
+    val email: String
+): java.security.Principal{
+    override fun getName(): String =email
 }

@@ -1,5 +1,6 @@
 package maven.gestoracessoscommons.service
 
+import io.jsonwebtoken.Claims
 import io.jsonwebtoken.Jwts
 import io.jsonwebtoken.security.Keys
 import org.springframework.beans.factory.annotation.Value
@@ -18,13 +19,15 @@ class TokenService(
     private val key: SecretKey
         get() = Keys.hmacShaKeyFor(secretKey.toByteArray())
 
-    fun gerarToken(username: String, roles: MutableSet<String>): String {
-        val agora = Date()
-        val dataExpiracao = Date(agora.time + expirationMs)
+    fun gerarToken(usuarioID: Int, username: String, roles: MutableSet<String>): String {
+        val agora = Date();
+        val dataExpiracao = Date(agora.time + expirationMs);
 
         return Jwts.builder()
             .subject(username)
-            .claim("roles", roles)
+            //.claim("roles", roles)
+            .claims(mapOf("usuarioID" to usuarioID,
+                          "roles" to roles))
             .issuedAt(agora)
             .expiration(dataExpiracao)
             .signWith(key)
@@ -56,6 +59,16 @@ class TokenService(
         }catch (e: Exception){
             throw Exception("Erro ao extrair roles do token: ${e.message}");
         }
+    }
+
+    fun obterUsuarioID(token: String): Int{
+        val claims: Claims = Jwts.parser()
+            .verifyWith(key)
+            .build()
+            .parseSignedClaims(token)
+            .payload // .payload obtém o corpo do token com os claims
+
+        return claims["usuarioID"].toString().toInt();
     }
 
 
