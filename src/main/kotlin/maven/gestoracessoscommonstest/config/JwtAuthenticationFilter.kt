@@ -1,9 +1,9 @@
-package maven.gestoracessoscommons.config
+package maven.gestoracessoscommonstest.config
 
 import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
-import maven.gestoracessoscommons.service.TokenService
+import maven.gestoracessoscommonstest.service.TokenService
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
 import org.springframework.security.core.authority.SimpleGrantedAuthority
 import org.springframework.security.core.context.SecurityContextHolder

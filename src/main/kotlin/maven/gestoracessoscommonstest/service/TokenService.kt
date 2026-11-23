@@ -1,4 +1,4 @@
-package maven.gestoracessoscommons.service
+package maven.gestoracessoscommonstest.service
 
 import io.jsonwebtoken.Claims
 import io.jsonwebtoken.Jwts
